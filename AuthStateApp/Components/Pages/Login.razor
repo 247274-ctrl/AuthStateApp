@@ -1,0 +1,68 @@
+﻿@page "/login"
+@using AuthStateApp.Services
+@inject AuthenticationStateService AuthService
+@rendermode InteractiveServer
+
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Sign in to continue to your dashboard</p>
+        
+
+       
+        @if (!AuthService.IsAuthenticated)
+        {
+            <input class="input-box"
+                   placeholder="Enter username"
+                   @bind="username" />
+
+            <button class="btn primary" @onclick="LoginUser">
+                Login In
+            </button>
+        }
+        else
+        {
+            <div class="success-box">
+                You are logged in as <b>@AuthService.UserName</b>
+            </div>
+
+            <button class="btn danger" @onclick="LogoutUser">
+                Logout
+            </button>
+        }
+
+        @if (!string.IsNullOrEmpty(message))
+        {
+            <div class="alert">@message</div>
+        }
+
+    </div>
+
+</div>
+
+@code {
+    string username = "";
+    string message = "";
+
+    void LoginUser()
+    {
+        if (string.IsNullOrWhiteSpace(username))
+        {
+            message = "Please enter username!";
+            return;
+        }
+
+        AuthService.LogIn(username);
+        message = "Login successful 🎉";
+    }
+
+    void LogoutUser()
+    {
+        AuthService.LogOut();
+        message = "Logged out successfully";
+        username = "";
+    }
+}

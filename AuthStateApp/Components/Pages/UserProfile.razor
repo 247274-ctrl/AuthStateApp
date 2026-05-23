@@ -1,0 +1,51 @@
+﻿@page "/profile"
+@using AuthStateApp.Services
+@inject AuthenticationStateService AuthService
+@rendermode InteractiveServer
+
+
+<div class="profile-wrapper">
+
+    <div class="profile-card">
+
+        <!-- SAFE AVATAR -->
+        <div class="avatar">
+            @(string.IsNullOrWhiteSpace(AuthService.UserName)
+                ? "?"
+                : AuthService.UserName.Substring(0, 1).ToUpper())
+        </div>
+
+        <h2>
+            @(string.IsNullOrWhiteSpace(AuthService.UserName)
+                ? "Guest User"
+                : AuthService.UserName)
+        </h2>
+
+        <p class="role">Student • Blazor User</p>
+
+        <div class="profile-info">
+
+            <div>
+                <span>Status</span>
+                <b>@(AuthService.IsAuthenticated ? "Active" : "Not Logged In")</b>
+            </div>
+
+            <div>
+                <span>Role</span>
+                <b>User</b>
+            </div>
+
+            <div>
+                <span>Access</span>
+                <b>@(AuthService.IsAuthenticated ? "Granted" : "Denied")</b>
+            </div>
+
+        </div>
+
+        <a href="/login" class="btn profile-btn">
+            @(AuthService.IsAuthenticated ? "Manage Account" : "Login First")
+        </a>
+
+    </div>
+
+</div>
